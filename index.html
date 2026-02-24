@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+        }
+ 
+        #image {
+            width: 80%;
+            height: 300px;
+            margin: 0 auto 20px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+ 
+        img {
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+            margin: 10px;
+            border: 2px solid #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+ 
+        img:hover {
+            transform: scale(1.05);
+            border-color: #007bff;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <h1>Interactive Photo Gallery</h1>
+ 
+    <!-- PREVIEW AREA -->
+    <div id="image">Hover over an image</div>
+ 
+    <!-- THUMBNAILS -->
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=600" alt="Mountains at Sunrise"
+        onmouseover="upDate(this)" onmouseout="undo()">
+ 
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=600" alt="Foggy Forest Path"
+        onmouseover="upDate(this)" onmouseout="undo()">
+ 
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600" alt="Ocean at Twilight"
+        onmouseover="upDate(this)" onmouseout="undo()">
+ 
+    <script>
+        function upDate(previewPic) {
+            console.log("Event fired for: ", previewPic.alt);
+ 
+            document.getElementById("image").style.backgroundImage =
+                "url('" + previewPic.src + "')";
+ 
+            document.getElementById("image").innerHTML = previewPic.alt;
+        }
+ 
+        function undo() {
+            console.log("Undo fired");
+ 
+            document.getElementById("image").style.backgroundImage = "url('')";
+            document.getElementById("image").innerHTML = "Hover over an image";
+        }
+    </script>
+ 
+</body>
+ 
+</html>
